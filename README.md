@@ -192,7 +192,7 @@ workflow can't be given more than its caller allows.
 | `style-skip` |  | boolean | `False` | Skip building the gofmt check. |
 | `tests-race` |  | boolean | `True` | If set to "true" (default), race condition checking will be performed during unit tests. Otherwise no race condition checking will be done. |
 | `tests-skip` |  | boolean | `False` | Skip running the unit tests. |
-| `tests-min-threshold` |  | number | `-1` | The minimum total test coverage percentage (0-100) required. The unit tests fail if coverage is lower. Set to 0 to report coverage without enforcing a minimum. When unset (-1), the total from `.testcoverage.yml` is used if present, otherwise 80. |
+| `tests-min-threshold` |  | number | `-1` | The minimum total test coverage percentage (0-100) required. The unit tests fail if coverage is lower. Set to 0 to drop the total minimum (per-file and per-package minimums in `.testcoverage.yml` still apply). When unset (-1), the total from `.testcoverage.yml` is used if present, otherwise 80. |
 | `yaml-lint-skip` |  | boolean | `True` | Skip linting yaml files. |
 
 #### Test coverage
@@ -206,9 +206,11 @@ the repo root), it is used as-is: its total, per-file and per-package minimums
 and exclusions all apply.  Without one, the built-in default applies: the unit
 tests fail when total coverage is below 80%.
 
-Setting `tests-min-threshold` overrides the total minimum in either case; set
-it to `0` to only report.  See the go-test-coverage documentation for the file
-format.
+Setting `tests-min-threshold` overrides only the total minimum in either case.
+Setting it to `0` turns off the total minimum, but any per-file or per-package
+minimums in `.testcoverage.yml` still apply.  To only report coverage, also set
+those to `0` (or remove them).  See the go-test-coverage documentation for the
+file format.
 
 ### Auto Releaser (`auto-releaser.yml`)
 
