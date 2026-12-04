@@ -72,6 +72,11 @@ on:
         required: false
         type: boolean
         default: false
+      lint-pull-request:
+        description: 'Run the lint check on pull_request events (lints the entire repo).'
+        required: false
+        type: boolean
+        default: false
       lint-timeout:
         description: 'The timeout to pass on to the linter.'
         required: false
@@ -466,7 +471,7 @@ jobs:
   golint:
     runs-on: [ ubuntu-latest ]
     name: Go Lint
-    if: inputs.lint-skip == false
+    if: inputs.lint-skip == false && (github.event_name != 'pull_request' || inputs.lint-pull-request)
     permissions:
       contents: read
       pull-requests: read
@@ -498,9 +503,7 @@ jobs:
         run: |
           go generate ./...
 
-      # working-directory and only-new-issues aren't compatible so run for entire repo each time.
       - name: Lint Entire Repo
-        if: github.event_name != 'pull_request'
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
           version: ${{ inputs.lint-version }}

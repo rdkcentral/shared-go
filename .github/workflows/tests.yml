@@ -75,4 +75,5 @@ jobs:
       release-skip-publish: --skip-publish
       release-type:         library
       release-project-name: library
+      lint-pull-request:    true
     secrets: inherit
