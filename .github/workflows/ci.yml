@@ -72,6 +72,11 @@ on:
         required: false
         type: boolean
         default: false
+      lint-pull-request:
+        description: 'Run the lint check on pull_request events (only the changes in the PR are linted).'
+        required: false
+        type: boolean
+        default: false
       lint-timeout:
         description: 'The timeout to pass on to the linter.'
         required: false
@@ -466,13 +471,16 @@ jobs:
   golint:
     runs-on: [ ubuntu-latest ]
     name: Go Lint
-    if: inputs.lint-skip == false
+    if: inputs.lint-skip == false && (github.event_name != 'pull_request' || inputs.lint-pull-request)
     permissions:
       contents: read
       pull-requests: read
     steps:
       - name: Checkout the code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The PR lint diffs against origin/<base>, which needs full history.
+          fetch-depth: ${{ github.event_name == 'pull_request' && 0 || 1 }}
 
       - name: Setup Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
@@ -513,7 +521,7 @@ jobs:
         with:
           version: ${{ inputs.lint-version }}
           working-directory: ${{ inputs.working-directory }}
-          args: --new-from-rev=${{ github.base_ref }} --timeout ${{ inputs.lint-timeout }}
+          args: --new-from-rev=origin/${{ github.base_ref }} --timeout ${{ inputs.lint-timeout }}
           skip-cache: true
 
   ymllint:

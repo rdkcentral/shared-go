@@ -164,6 +164,7 @@ workflow can't be given more than its caller allows.
 | `build-skip` |  | boolean | `False` | Skip building the program. |
 | `goreportcard-skip` |  | boolean | `False` | Skip running the goreportcard update. |
 | `lint-skip` |  | boolean | `False` | Skip running the lint check. |
+| `lint-pull-request` |  | boolean | `False` | Run the lint check on pull_request events (only the changes in the PR are linted). |
 | `lint-timeout` |  | string | `5m` | The timeout to pass on to the linter. |
 | `lint-version` |  | string | `latest` | The golangci-lint version to use. |
 | `license-skip` |  | boolean | `False` | Skip building the license check. |
