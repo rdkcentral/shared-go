@@ -607,6 +607,8 @@ jobs:
           # that apply.  Use the spdx license name for consistency.
           reviewed:
             go:
+              - codeberg.org/miekg/dns                                                    # bsd-3-clause
+              - codeberg.org/miekg/dns/**/*                                               # bsd-3-clause
               - emperror.dev/errors                                                       # mit
               - github.com/aws/aws-sdk-go-v2/internal/sync/singleflight                   # bsd-3-clause
               - github.com/aws/smithy-go/internal/sync/singleflight                       # bsd-3-clause
@@ -628,6 +630,10 @@ jobs:
               - github.com/goph/emperror                                                  # mit
               - github.com/gorilla/mux                                                    # bsd-3-clause
               - github.com/gorilla/schema                                                 # bsd-3-clause
+              - github.com/goschtalt/approx                                               # bsd-3-clause
+              - github.com/goschtalt/goschtalt                                            # apache-2.0
+              - github.com/goschtalt/yaml-decoder                                         # apache-2.0
+              - github.com/goschtalt/yaml-encoder                                         # apache-2.0
               - github.com/go-zookeeper/zk                                                # bsd-3-clause
               - github.com/grpc-ecosystem/grpc-opentracing/go/otgrpc                      # bsd-3-clause
               - github.com/hashicorp/errwrap                                              # mpl-2.0
