@@ -18,6 +18,6 @@ on:
 jobs:
   CLA-Lite:
     name: "Signature"
-    uses: rdkcentral/cmf-actions/.github/workflows/cla.yml@v1
+    uses: rdkcentral/cmf-actions/.github/workflows/cla.yml@4007cbcbc25a38b119b7e82cc3f1cd1575d78a7b # v1.0.0
     secrets:
       PERSONAL_ACCESS_TOKEN: ${{ secrets.CLA_ASSISTANT }}
