@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Comcast Cable Communications Management, LLC
+# SPDX-License-Identifier: Apache-2.0
+#
+# These owners will be the default owners for everything in
+# the repo. Unless a later match takes precedence.
+*       @rdkcentral/xmidt-maintainers
